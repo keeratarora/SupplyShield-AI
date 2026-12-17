@@ -2,7 +2,14 @@
 
 **Institution:** Northeastern University  
 **Course:** Interactive System Design and Web Development  
-**Team Members:** Keerat Arora and Arjun Amballavatta Kottayi
+**Assessment:** Signature Final Assessment 2 – Group Application Development  
+**Team Members:** Keerat Arora and Arjun Amballavatta Kottayi  
+**Current Version:** v1.0  
+**Production Deployment:** December 17, 2026  
+**Final Submission:** December 18, 2026  
+**Current Status:** Published and Operational
+
+---
 
 ## Development History
 
@@ -16,7 +23,7 @@
 ### Version 0.2 – System Architecture and Design
 
 - Selected WeWeb and Supabase as the primary development platforms.
-- Designed the logical multi-tier system architecture.
+- Designed the logical multitier system architecture.
 - Defined supplier and inventory monitoring requirements.
 - Established the initial dashboard design.
 
@@ -53,7 +60,7 @@
 
 ### Version 0.7 – Intermediate Submission
 
-**Date: December 15, 2026**
+**Date:** December 15, 2026
 
 - Updated the technical report.
 - Updated the project presentation.
@@ -64,23 +71,160 @@
 - Established the GitHub project repository.
 - Documented outstanding technical limitations and the final release plan.
 
-### Version 1.0 – Final Submission (Planned)
+**Status:** Intermediate submission completed.
 
-**Target Date: December 18, 2026**
+### Version 0.8 – Database Validation and Technical Troubleshooting
 
-Planned activities:
+**Date:** December 17, 2026
 
-- Resolve database table-load errors.
-- Reconcile dashboard metrics with database records.
-- Validate external weather API integration.
-- Verify available AI Supplier Risk Copilot functionality.
-- Complete back-end authorization testing.
-- Validate data refresh workflows.
-- Test responsive layouts and logged-out access.
-- Publish the application or prepare an approved application export.
-- Finalize technical documentation and presentation materials.
+- Reviewed Supabase database tables, access policies and inventory-related views.
+- Verified that Row-Level Security was enabled on products, suppliers and inventory alerts tables.
+- Confirmed that anonymous database queries returned no protected records.
+- Confirmed authenticated database read access.
+- Tested direct authenticated product updates and confirmed that no rows were updated under the tested RLS configuration.
+- Reviewed inventory monitoring trigger functions and execution settings.
+- Confirmed that the active inventory trigger manages low-stock alerts.
+- Verified that the legacy inventory alert trigger was disabled, reducing the risk of duplicate alert processing.
+- Reconciled inventory product counts and low-stock dashboard indicators.
+- Investigated differences between supplier records in WeWeb and Supabase.
+- Identified the hybrid database architecture supporting supplier and inventory information.
 
-**Status:** Pending final validation.
+#### Database Validation Results
+
+| Validation Item | Observed Result |
+|---|---|
+| Supabase supplier records | 3 |
+| WeWeb supplier records | 8 |
+| Inventory product records | 4 |
+| Low-stock products | 2 |
+| Total inventory alert records | 9 |
+| Active inventory alerts | 2 |
+| Resolved inventory alerts | 7 |
+| Anonymous access to protected Supabase records | Restricted |
+| Direct authenticated product update | No rows updated |
+
+The supplier record counts reflect separate data sources within the hybrid architecture rather than a requirement for identical supplier counts across both databases.
+
+**Status:** Database validation completed for the tested operations.
+
+### Version 0.9 – Application Integration and Final Functional Validation
+
+**Date:** December 17, 2026
+
+- Reviewed WeWeb server-side application workflows.
+- Reviewed authentication requirements for protected data views.
+- Reviewed Admin authorization configuration for protected write workflows.
+- Verified administrator and standard-user interface behavior.
+- Confirmed that privileged inventory controls were hidden from standard users.
+- Tested unauthenticated dashboard access in the development environment.
+- Validated supplier risk dashboard functionality.
+- Tested inventory monitoring and alert displays.
+- Tested data refresh workflows.
+- Tested weather monitoring functionality.
+- Tested AI Supplier Risk Copilot functionality.
+- Prepared the application for production deployment.
+
+#### Functional Validation Results
+
+| Test Area | Result |
+|---|---|
+| Dashboard data loading | Passed |
+| Supplier directory | Passed |
+| Inventory monitoring | Passed |
+| Inventory alert display | Passed |
+| Data refresh functionality | Passed |
+| Weather monitoring | Passed |
+| AI Copilot | Passed |
+| Admin interface controls | Passed |
+| Standard-user interface restrictions | Passed |
+| Unauthenticated dashboard data visibility | Restricted |
+| Direct unauthorized WeWeb write API request | Final confirmation pending |
+
+Functional results reflect team-reported application testing and observed dashboard behavior.
+
+**Status:** Core application functionality validated for deployment.
+
+### Version 1.0 – Final Production Release
+
+**Release Date:** December 17, 2026  
+**Final Submission Date:** December 18, 2026  
+**Release Status:** Successfully Published
+
+#### Production Deployment
+
+- Published SupplyShield AI through the WeWeb production environment.
+- Completed the first production deployment.
+- Confirmed successful frontend deployment and overall production publication.
+- Established the production website URL.
+- Verified website accessibility outside the development editor.
+- Tested production access using an incognito browser session.
+- Confirmed that unauthenticated visitors were redirected to the login page.
+- Successfully authenticated and loaded the production dashboard.
+- Verified consistency between production dashboard metrics and development testing.
+- Completed team-reported production functional checks.
+- Captured production deployment and application screenshots.
+- Updated project documentation to reflect the published release.
+
+#### Production Dashboard Results
+
+| Performance Indicator | Observed Result |
+|---|---|
+| Monitored suppliers | 8 |
+| High-risk and critical suppliers | 3 |
+| Composite risk score | 53.1/100 |
+| Monitored annual spend | $99.5 million |
+| Active disruption advisories | 4 |
+| Inventory products | 4 |
+| Low-stock products | 2 |
+| Active inventory alerts | 2 |
+| Weather monitoring hubs | 4 |
+
+These results represent the project dataset observed during final application testing.
+
+#### Release Deliverables
+
+- Published SupplyShield AI web application.
+- LCNC development workspace.
+- Technical and architecture documentation.
+- Group presentation.
+- Individual reflections submitted separately.
+- System architecture and database diagrams.
+- REST API integration documentation.
+- AI decision-support workflow documentation.
+- Security and database validation evidence.
+- Production deployment screenshots.
+- GitHub project documentation and version history.
+
+#### Remaining Verification and Future Improvements
+
+The application is published and operational. The following items remain appropriate for additional verification or future development:
+
+- Direct testing of unauthorized requests to protected WeWeb write endpoints.
+- Expanded responsive layout testing across devices.
+- Additional automated regression and security testing.
+- Improved login page branding.
+- Expanded external supplier and disruption data integration.
+- Enhanced AI recommendation explainability.
+- Advanced predictive inventory analytics.
+
+These items are documented transparently to distinguish completed functionality from additional verification and potential enhancements.
+
+---
+
+## Troubleshooting and Resolution Summary
+
+| Technical Challenge | Investigation or Resolution | Outcome |
+|---|---|---|
+| Database retrieval issues | Reviewed data sources, protected views and refresh workflows | Application data loading passed functional testing |
+| Supplier record differences | Investigated separate WeWeb and Supabase supplier records | Hybrid data sources identified |
+| Inventory threshold consistency | Compared stock levels against reorder thresholds | Two low-stock products confirmed |
+| Potential duplicate alert processing | Reviewed active and disabled inventory triggers | Active trigger configuration verified |
+| Unauthorized database access | Tested anonymous and authenticated database operations | Restrictions confirmed for tested operations |
+| Role-based interface visibility | Compared Admin and standard-user accounts | Privileged controls restricted in the interface |
+| Production authentication | Tested published application in incognito mode | Login redirection and authenticated dashboard verified |
+| Production deployment | Reviewed publishing logs and success confirmation | Application successfully published |
+
+---
 
 ## Team Responsibilities
 
@@ -92,10 +236,31 @@ Planned activities:
 
 ## Version Control Statement
 
-This document summarizes the project's development milestones retrospectively. Version numbers represent documented development stages rather than historical Git commits or published software releases.
+This document summarizes the project's development milestones retrospectively.
 
-GitHub version control was established on December 15, 2026. Subsequent project modifications will be recorded through repository commits.
+Version numbers 0.1 through 0.9 represent documented development stages rather than individual historical Git commits or published software releases.
 
-## Project Repository
+GitHub version control was established on December 15, 2026. Subsequent documentation updates and project modifications are recorded through repository commits.
 
-https://github.com/keeratarora/SupplyShield-AI
+Version 1.0 represents the successful WeWeb production deployment completed on December 17, 2026.
+
+## Project Links
+
+| Resource | Link |
+|---|---|
+| Published Web Application | [SupplyShield AI Production](https://feathery-juncture-production.weweb.io) |
+| LCNC Development Workspace | [WeWeb Editor](https://feathery-juncture-editor.weweb.io) |
+| GitHub Repository | [SupplyShield AI Repository](https://github.com/keeratarora/SupplyShield-AI) |
+
+## Final Project Status
+
+**Version:** v1.0  
+**Production Deployment:** Successful  
+**Application Status:** Operational  
+**Academic Submission:** December 18, 2026
+
+SupplyShield AI demonstrates the integration of low-code frontend development, relational databases, REST API services, multitier architecture, inventory automation, authentication, responsible AI and production deployment.
+
+---
+
+**SupplyShield AI | Northeastern University | December 2026**
